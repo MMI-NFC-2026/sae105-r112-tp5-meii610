@@ -1,3 +1,63 @@
 /**
 * Lightbox
 */
+
+img[data-full-img] {
+  cursor: pointer;
+}
+
+#lightbox {
+  max-width: 90vw;
+  max-height: 90vh;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+}
+
+#lightbox[open] {
+  animation: lightbox-appear 600ms ease-out both;
+}
+
+@keyframes lightbox-appear {
+  from {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+dialog#lightbox::backdrop {
+  background: rgb(0 0 0 / 80%);
+  animation: lightbox-backdrop-fade 3s ease-out both;
+}
+
+@keyframes lightbox-backdrop-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+#lightbox img {
+  display: block;
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #lightbox[open],
+  dialog#lightbox::backdrop {
+    animation-duration: 0.01ms;
+  }
+}
