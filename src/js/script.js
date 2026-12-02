@@ -3,7 +3,7 @@
 const lightbox = document.querySelector("#lightbox");
 const lightboxImage = document.querySelector("#lightbox img");
 
-lightbox?.addEventListener("click", () => lightbox.close());
+lightboxImage?.addEventListener("click", () => lightbox?.close());
 
 document.body.addEventListener("click", (evt) => {
   if (!(evt.target instanceof HTMLImageElement)) return;
